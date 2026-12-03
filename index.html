@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="心屿Mood Isle——让每一种心情，都有落脚的地方。用颜色记录情绪，听见身体的感受。无需登录，记录只保存在你的浏览器。">
+  <title>心屿Mood Isle · 让心情有处安放</title>
+  <link rel="icon" type="image/svg+xml" href="./isle.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#check-in">跳到心情记录</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2 14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C9 2 3 7 4 14c.6 5.3 7.3 7.9 12 3 3-3 4-7 4-14ZM5 19 15 9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 7M4 3v6h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="心屿Mood Isle首页">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 29c-8-11 1-24 11-22 5 1 4 7 10 7 15 0 13 19-1 22-8 2-16 0-20-7Z" fill="currentColor"/><path d="M10 25c8-12 14 6 25-8M13 31c7-8 12 3 20-4" fill="none" stroke="#c8e4b5" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-name">mood isle<span class="brand-cn">心屿 · 情绪的栖息地</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="页内导航"><a class="active" href="#check-in">记录此刻</a><a href="#landscape">情绪风景</a></nav>
+      <div class="mode-control" role="group" aria-label="数据模式">
+        <button type="button" data-mode="demo" aria-pressed="true">随心体验</button>
+        <button type="button" data-mode="personal" aria-pressed="false">我的记录</button>
+      </div>
+    </header>
+    <main>
+      <p class="storage-warning" id="storage-warning" role="status" hidden></p>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="little-sun" aria-hidden="true">✳</span> A LITTLE SPACE, JUST FOR YOU</p>
+          <h1 id="hero-title">每一种心情，<br>都有自己的<span class="color-word">颜色<svg viewBox="0 0 160 14" aria-hidden="true"><path d="M3 10C38 0 112 0 157 7"/></svg></span>。</h1>
+          <p class="hero-description">不用一直晴朗。<br>在这里，阴天和微光都值得被好好收藏。</p>
+          <div class="hero-meta"><span id="today-date"></span><span class="meta-divider"></span><span id="mode-label">正在探索演示小岛</span></div>
+        </div>
+        <article class="palette-card" id="palette-card" aria-labelledby="palette-heading">
+          <div class="palette-noise" aria-hidden="true"></div>
+          <div class="palette-top"><p class="eyebrow">TODAY’S PALETTE</p><span class="palette-badge" id="palette-badge">演示数据</span></div>
+          <div class="palette-art" aria-hidden="true"><div class="orb-orbit orbit-one"></div><div class="orb-orbit orbit-two"></div><div class="aura-orb"><div class="orb-shine"></div></div><svg class="art-star" viewBox="0 0 24 24"><use href="#i-spark"/></svg><span class="art-tiny-star">✦</span></div>
+          <div class="palette-copy"><h2 id="palette-heading">今天的你，<br>不止一种颜色。</h2><p id="palette-description">每一笔心情，都在这里相遇。</p></div>
+          <div class="palette-bottom"><div class="palette-swatches" id="palette-swatches"></div><span id="palette-count">今天的心情色卡</span></div>
+        </article>
+      </section>
+
+      <section class="workspace" id="check-in" aria-label="记录当下的情绪与身体感受">
+        <form class="panel check-in-panel" id="record-form">
+          <div class="section-heading"><div><p class="eyebrow">A MOMENT TO YOURSELF</p><h2>此刻，感觉如何？</h2></div><svg class="heading-spark" aria-hidden="true"><use href="#i-spark"/></svg></div>
+          <p class="section-description" id="emotion-hint">选一个最接近的感受，就已经很好。</p>
+          <div class="emotion-options" id="emotion-options" role="group" aria-label="选择一种情绪"></div>
+          <div class="field-heading"><span>是什么带来了这份感受？</span><span class="optional">可选</span></div>
+          <div class="event-options" id="event-options" role="group" aria-label="选择一个事件"></div>
+          <div class="field-heading note-heading"><label for="note">给这一刻留句话</label><span class="optional" id="note-count">0 / 80</span></div>
+          <textarea id="note" name="note" maxlength="80" rows="2" placeholder="发生了什么，或只是想到什么……" aria-describedby="note-count"></textarea>
+          <div class="save-area"><p class="save-hint" id="save-hint"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>不必整理好心情，才开始记录。</span></p><button class="save-button" id="save-button" type="submit" disabled><svg aria-hidden="true"><use href="#i-check"/></svg><span>记下这一刻</span></button></div>
+        </form>
+
+        <section class="panel body-panel" aria-labelledby="body-heading">
+          <div class="section-heading"><div><p class="eyebrow">LISTEN TO YOUR BODY</p><h2 id="body-heading">身体也有话想说</h2></div><span class="optional">可跳过</span></div>
+          <p class="section-description">这份感受，在身体的哪里？</p>
+          <div class="body-workspace">
+            <div class="body-illustration">
+              <span class="body-caption caption-top">轻点，听见它。</span>
+              <div class="body-aura" aria-hidden="true"></div>
+              <svg id="body-map" class="body-map" viewBox="0 0 240 430" role="group" aria-label="身体感受地图，点击部位可多选">
+                <defs><linearGradient id="body-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2e9dc"/><stop offset="1" stop-color="#cad6c3"/></linearGradient><linearGradient id="body-selected" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--selected-color, #7ecbbf)"/><stop offset="1" stop-color="var(--selected-deep, #6ba79a)"/></linearGradient><filter id="body-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+                <ellipse class="body-ground" cx="120" cy="412" rx="69" ry="7"/>
+                <g class="body-parts" fill="url(#body-fill)" stroke="#f0f3ec" stroke-width="2.7" stroke-linejoin="round">
+                  <path data-body="head" role="button" tabindex="0" aria-label="头部" aria-pressed="false" d="M120 19c-21 0-32 14-31 34l2 15c2 18 13 30 29 30s27-12 29-30l2-15c1-20-10-34-31-34Z"/>
+                  <path data-body="shoulders" role="button" tabindex="0" aria-label="颈肩" aria-pressed="false" d="M106 96v12c-4 7-16 9-30 13l-9 17 24 13h58l24-13-9-17c-14-4-26-6-30-13V96c-8 4-20 4-28 0Z"/>
+                  <path data-body="leftArm" role="button" tabindex="0" aria-label="左手臂" aria-pressed="false" d="m173 126 11 17 11 54 13 56c2 8-1 12-6 13-5 1-8-1-10-7l-19-50-15-51Z"/>
+                  <path data-body="rightArm" role="button" tabindex="0" aria-label="右手臂" aria-pressed="false" d="m67 126-11 17-11 54-13 56c-2 8 1 12 6 13 5 1 8-1 10-7l19-50 15-51Z"/>
+                  <path data-body="chest" role="button" tabindex="0" aria-label="胸口" aria-pressed="false" d="m85 140 35 4 35-4 4 27-7 35H88l-7-35Z"/>
+                  <path data-body="abdomen" role="button" tabindex="0" aria-label="腹部" aria-pressed="false" d="M88 202h64l-1 23c0 9 7 23 7 35l-38 17-38-17c0-12 7-26 7-35Z"/>
+                  <path data-body="leftLeg" role="button" tabindex="0" aria-label="左腿" aria-pressed="false" d="m121 270 37-13-1 37-8 44-6 49c0 6 10 11 10 16 0 6-23 8-27 2-3-5-2-13-2-18l-1-54Z"/>
+                  <path data-body="rightLeg" role="button" tabindex="0" aria-label="右腿" aria-pressed="false" d="m119 270-37-13 1 37 8 44 6 49c0 6-10 11-10 16 0 6 23 8 27 2 3-5 2-13 2-18l1-54Z"/>
+                </g>
+                <path class="body-heart" d="M116 166c-6-8-16 1 4 14 20-13 10-22 4-14l-4 4Z"/>
+                <g class="body-detail" aria-hidden="true"><path d="M106 50q14-6 28 0M115 232h10"/><circle cx="120" cy="232" r="1"/></g>
+              </svg>
+              <span class="body-caption caption-bottom"><span aria-hidden="true">✦</span> 每一份感受都算数</span>
+            </div>
+            <div class="body-control-column"><div class="body-region-options" id="body-region-options" role="group" aria-label="身体部位文字选择"></div><button type="button" class="text-button clear-body" id="clear-body">清空部位</button></div>
+          </div>
+          <div class="body-summary" id="body-summary" aria-live="polite"><span class="body-summary-dot"></span><span>身体的感受，也值得被温柔听见。</span></div>
+        </section>
+      </section>
+
+      <section class="landscape" id="landscape" aria-labelledby="landscape-heading">
+        <div class="landscape-header"><div><p class="eyebrow">YOUR EMOTIONAL LANDSCAPE</p><h2 id="landscape-heading">心情，慢慢有了形状。</h2></div><p>起伏都是风景，<span>没有哪一种颜色需要被藏起来。</span></p></div>
+        <div class="insights-grid">
+          <section class="panel trend-panel" aria-labelledby="trend-heading">
+            <div class="chart-heading"><div><h3 id="trend-heading">这一周的情绪风景</h3><p id="week-range"></p></div><span class="small-pill">最近7天</span></div>
+            <div class="chart-wrap" id="chart-wrap"></div>
+            <p class="chart-detail" id="chart-detail" aria-live="polite">轻点一个色点，回到那一天。</p>
+            <div class="trend-footer"><span><span class="legend-line"></span> 每一天的心情</span><span id="week-record-count"></span></div>
+          </section>
+          <section class="panel recent-panel" aria-labelledby="recent-heading">
+            <div class="chart-heading"><div><h3 id="recent-heading">拾起的小小瞬间</h3><p>最近的5条心情记录</p></div><svg class="recent-leaf" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+            <div id="recent-records" class="recent-records"></div>
+          </section>
+        </div>
+      </section>
+      <aside class="island-note"><svg aria-hidden="true"><use href="#i-spark"/></svg><p>你不需要成为更好的自己，<span>也可以先好好陪着现在的自己。</span></p><span class="note-signature">a little softer, a little slower.</span></aside>
+    </main>
+    <footer class="site-footer"><a class="footer-brand" href="#">mood isle<span>心屿</span></a><p><svg aria-hidden="true"><use href="#i-lock"/></svg>个人记录只留在你的浏览器里</p><button type="button" class="text-button" id="reset-demo"><svg aria-hidden="true"><use href="#i-reset"/></svg>重置演示</button></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+  <noscript><p class="noscript-note">请启用JavaScript以记录心情。所有交互均在你的浏览器中完成。</p></noscript>
+</body>
+</html>

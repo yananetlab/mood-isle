@@ -1,0 +1,8 @@
+{
+  "name": "mood-isle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "心屿Mood Isle：用颜色记录心情，听见身体的感受。",
+  "scripts": { "start": "node dev-server.cjs", "test": "node --test tests/core.test.cjs", "check": "node --check core.js && node --check app.js && node --test tests/core.test.cjs" },
+  "engines": { "node": ">=18" }
+}
